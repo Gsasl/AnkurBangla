@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#F4EFE2"/>
+  <circle cx="160" cy="100" r="68" fill="#86B06E" opacity="0.22"/>
+  <rect x="44" y="182" width="232" height="12" rx="6" fill="#54422E" opacity="0.18"/>
+  <path d="M120 132 L200 132 L188 184 L132 184 Z" fill="#87603E"/>
+  <rect x="112" y="122" width="96" height="14" rx="5" fill="#87603E"/>
+  <path d="M160 122 C160 95, 160 76, 160 54" stroke="#24382A" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M160 96 C132 92, 114 74, 118 54 C138 54, 156 74, 160 96 Z" fill="#86B06E"/>
+  <path d="M160 84 C188 80, 206 62, 202 42 C182 42, 164 62, 160 84 Z" fill="#24382A"/>
+  <text x="160" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#2F4F38">#6 • Rampura Stall</text>
+</svg>
