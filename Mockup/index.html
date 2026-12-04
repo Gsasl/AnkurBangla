@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnkurBangla — Waste-to-Soil & Circular Compost Workspace | Aethermind 2026</title>
+  <meta name="description" content="AnkurBangla: AI-Powered Waste-to-Soil & Hyperlocal Circular Compost Ecosystem for Dhaka, Bangladesh. 100% static Round 1 mockup for Aethermind 2026." />
+  <link rel="icon" href="assets/svg/logo.svg" type="image/svg+xml" />
+
+  <!-- Typography: Fraunces, Plus Jakarta Sans, JetBrains Mono (with lightweight system fallbacks for 3G) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Modular Organized Stylesheets -->
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="mobile-backdrop" onclick="window.AnkurApp.closeMobileSidebar()"></div>
+
+    <!-- ==================== CLAUDE-LIKE COLLAPSIBLE LEFT SIDEBAR ==================== -->
+    <aside class="workspace-sidebar" aria-label="AnkurBangla Workspace Navigation">
+      <div class="sidebar-header">
+        <button type="button" class="brand-lockup" onclick="window.AnkurApp.Router.go('home')">
+          <div class="brand-mark">
+            <img src="assets/svg/logo.svg" alt="AnkurBangla Logo" style="width:28px;height:28px;" />
+          </div>
+          <div>
+            <span class="brand-name">AnkurBangla</span>
+            <span class="brand-sub">Aethermind 2026 • Static</span>
+          </div>
+        </button>
+        <button type="button" class="icon-btn" style="min-width:36px;min-height:36px;padding:0;" title="Toggle Sidebar" onclick="window.AnkurApp.toggleSidebar()">☰</button>
+      </div>
+
+      <div class="sidebar-cta-wrap">
+        <button type="button" class="sidebar-new-btn" onclick="window.AnkurApp.Router.go('intake')">
+          <span>＋ Book Segregated Pickup</span>
+        </button>
+      </div>
+
+      <!-- Populated Dynamically with 10 Dedicated Pages -->
+      <nav id="sidebar-nav-container" class="sidebar-scroll"></nav>
+
+      <!-- Sidebar Footer: Dedicated Photo Gallery & Live Wallet -->
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-soft" style="width:100%;min-height:42px;font-size:0.8rem;" onclick="window.AnkurApp.openGalleryDrawer()">
+          🖼 Media &amp; Component Gallery
+        </button>
+        <button type="button" class="sidebar-wallet-card" onclick="window.AnkurApp.Router.go('home')">
+          <div class="sidebar-wallet-top">
+            <span>Loyalty Wallet</span>
+            <span class="text-pine">bKash @ ৳200</span>
+          </div>
+          <div class="sidebar-wallet-amt">৳<span class="wallet-val">145</span></div>
+          <div class="sidebar-mini-bar"><div id="sidebar-wallet-bar" style="width:73%;"></div></div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE COLUMN ==================== -->
+    <div class="workspace-main">
+      <header class="workspace-topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" aria-label="Toggle Navigation Sidebar" onclick="window.AnkurApp.toggleSidebar()">☰</button>
+          <div class="topbar-crumb">
+            <span id="topbar-crumb-text">AnkurBangla Circular Workspace</span>
+            <span class="topbar-pill">100% Static Round 1 • Zero Backend</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" onclick="window.AnkurApp.openCartDrawer()" aria-label="Open Cart">
+            <span>🛒</span>
+            <span id="cart-badge" class="tag tag-clay" style="padding:1px 7px;">0</span>
+          </button>
+          <button type="button" class="btn btn-primary" style="min-height:44px;padding:0 14px;font-size:0.8rem;" onclick="window.AnkurApp.openGalleryDrawer()">
+            Gallery
+          </button>
+        </div>
+      </header>
+
+      <!-- Dedicated Routed Page Viewport -->
+      <main id="page-viewport" class="page-viewport"></main>
+    </div>
+  </div>
+
+  <!-- ==================== DEDICATED SIDE PHOTO GALLERY DRAWER ==================== -->
+  <div id="gallery-drawer" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Nursery Photo Gallery" onclick="if(event.target===this) window.AnkurApp.closeGalleryDrawer()">
+    <div class="drawer-sheet">
+      <div class="flex-between" style="padding:18px 20px;background:var(--pine);color:var(--cream);">
+        <div>
+          <h2 class="font-display" style="font-size:1.25rem;color:var(--cream);">AnkurBangla Media Gallery</h2>
+          <div id="gal-folder-subtitle" class="text-xs" style="color:rgba(247,241,225,0.8);">Folder: nurseries/1.jpg … 6.jpg</div>
+        </div>
+        <button type="button" class="icon-btn" style="background:rgba(255,255,255,0.16);color:#FFFDF7;border:none;" onclick="window.AnkurApp.closeGalleryDrawer()">✕</button>
+      </div>
+
+      <div style="padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;">
+        <!-- Gallery Tabs: Dhaka Hubs vs Hardware Components -->
+        <div class="grid-2" style="gap:8px;">
+          <button id="gal-tab-hubs" type="button" class="btn btn-primary" style="min-height:40px;font-size:0.78rem;" onclick="window.AnkurApp.setGalleryTab('hubs')">🌿 Hubs &amp; Nurseries (6)</button>
+          <button id="gal-tab-components" type="button" class="btn btn-ghost" style="min-height:40px;font-size:0.78rem;" onclick="window.AnkurApp.setGalleryTab('components')">🔌 Hardware Kit (7)</button>
+        </div>
+
+        <div class="surface-card-soft" style="background:rgba(236,200,116,0.25);border-color:rgba(135,96,62,0.3);">
+          <div class="text-xs" style="font-weight:800;">Preview Local Photos Before Pushing</div>
+          <p id="gal-upload-helper" class="text-xs text-muted mt-1">Select local photos (1.jpg–6.jpg) to preview them in this gallery and on the Hero 2D Tree branches.</p>
+          <button type="button" class="btn btn-clay mt-2" style="width:100%;" onclick="document.getElementById('global-photo-input').click()">↑ Select Local Photos</button>
+          <input id="global-photo-input" type="file" multiple accept="image/*" class="hidden" />
+        </div>
+
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px;">Click Any Hub Photo for Lightbox</div>
+          <div id="side-gallery-grid" class="grid-2" style="gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT CART & CHECKOUT DRAWER ==================== -->
+  <div id="cart-drawer" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="Circular Shopping Cart" onclick="if(event.target===this) window.AnkurApp.closeCartDrawer()">
+    <div class="drawer-sheet">
+      <div class="flex-between" style="padding:18px 20px;background:var(--pine);color:var(--cream);">
+        <div>
+          <h2 class="font-display" style="font-size:1.25rem;color:var(--cream);">Circular Cart</h2>
+          <div class="text-xs" style="color:rgba(247,241,225,0.8);">Wallet Balance: ৳<span class="wallet-val">145</span></div>
+        </div>
+        <button type="button" class="icon-btn" style="background:rgba(255,255,255,0.16);color:#FFFDF7;border:none;" onclick="window.AnkurApp.closeCartDrawer()">✕</button>
+      </div>
+
+      <div id="cart-items-list" style="padding:18px;overflow-y:auto;flex:1;"></div>
+
+      <div style="padding:18px;background:var(--card);border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:12px;">
+        <label class="surface-card-soft flex-between" style="background:rgba(236,200,116,0.22);cursor:pointer;">
+          <span class="text-xs" style="font-weight:800;">Redeem Wallet Credits (Up to ৳<span class="wallet-val">145</span>)</span>
+          <input id="cart-redeem-toggle" type="checkbox" />
+        </label>
+
+        <div class="grid-3" style="gap:8px;">
+          <label class="btn btn-ghost" style="min-height:40px;font-size:0.78rem;"><input type="radio" name="pay-method" value="bKash" checked /> bKash</label>
+          <label class="btn btn-ghost" style="min-height:40px;font-size:0.78rem;"><input type="radio" name="pay-method" value="Nagad" /> Nagad</label>
+          <label class="btn btn-ghost" style="min-height:40px;font-size:0.78rem;"><input type="radio" name="pay-method" value="COD" /> COD</label>
+        </div>
+
+        <div class="text-sm">
+          <div class="flex-between text-muted"><span>Subtotal</span><span>৳<span id="cart-subtotal">0</span></span></div>
+          <div class="flex-between text-pine" style="font-weight:700;"><span>Credits Applied</span><span>-৳<span id="cart-credit-used">0</span></span></div>
+          <div class="flex-between font-display" style="font-size:1.15rem;font-weight:800;margin-top:6px;padding-top:6px;border-top:1px solid var(--border-subtle);"><span>Total Payable</span><span>৳<span id="cart-total">0</span></span></div>
+        </div>
+
+        <div class="text-xs text-muted"><strong>HITL Safeguard:</strong> Real bKash cashouts ≥৳200 require human hub-operator verification.</div>
+        <button id="cart-checkout-btn" type="button" class="btn btn-primary" style="width:100%;">Place Simulated Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SIZE PHOTO LIGHTBOX MODAL ==================== -->
+  <div id="photo-lightbox" class="overlay-backdrop center" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="if(event.target===this) window.AnkurApp.closeLightbox()">
+    <div class="modal-sheet">
+      <div style="position:relative;height:260px;background:var(--cream);overflow:hidden;">
+        <img id="lightbox-img" src="" alt="Hub Photo" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <span id="lightbox-zone" class="tag tag-pine" style="position:absolute;top:12px;left:12px;background:var(--pine);color:#FFFDF7;">Dhaka Ward</span>
+        <button type="button" class="icon-btn" style="position:absolute;top:12px;right:12px;border-radius:999px;" onclick="window.AnkurApp.closeLightbox()">✕</button>
+      </div>
+      <div style="padding:20px;">
+        <h3 id="lightbox-title" class="section-heading">Hub Name</h3>
+        <p id="lightbox-desc" class="text-sm text-muted mt-1"></p>
+        <div class="flex-between mt-3" style="padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <span id="lightbox-stock" class="tag tag-pine"></span>
+          <span id="lightbox-path" class="font-mono text-xs text-muted"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST BANNER ==================== -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Modular Organized Scripts (Zero Build Step • Works on file://, GitHub Pages, Render & Vercel) -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/visuals.js"></script>
+  <script src="assets/js/tree.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
