@@ -152,7 +152,7 @@ window.AnkurApp.Pages = {
         <!-- Interactive Donut Card -->
         <div class="surface-card">
           <div class="flex-between">
-            <h2 class="section-heading">Dhaka Municipal Waste (6,460 T/day)</h2>
+            <h2 class="section-heading">Dhaka Municipal Waste (6,464 T/day)</h2>
             <div class="flex-wrap-gap">
               <button type="button" class="chip-btn" style="${wet ? 'background:var(--pine);color:#FFFDF7;' : ''}" onclick="window.AnkurApp.setWasteSlice('wet')">Wet Organic (82%)</button>
               <button type="button" class="chip-btn" style="${!wet ? 'background:var(--gold);color:var(--ink);' : ''}" onclick="window.AnkurApp.setWasteSlice('dry')">Dry Scrap (18%)</button>
@@ -871,6 +871,203 @@ window.AnkurApp.Pages = {
     `;
   },
 
+  /** PAGE: DATA RETENTION, TECH STACK, HARDWARE BOM & SMART CITY COLLABORATION */
+  datastack() {
+    const S = window.AnkurApp.STATE;
+    const D = window.AnkurApp.DATA;
+    const comp = D.hardwareComponents.find(c => c.id === S.activeComponentId) || D.hardwareComponents[0];
+    const compImgSrc = S.resolvedComponentSrc[comp.id] || `./components/${comp.id}.svg`;
+    const totalBom = D.hardwareComponents.reduce((sum, c) => sum + c.costBdt, 0) + 550; // + enclosure/wiring/PCB
+
+    return `
+      <span class="eyebrow">Data Retention • Tech Stack • Smarter &amp; Lower-Emission Dhaka</span>
+      <h1 class="page-title">Data Tech Stack, Modular Hardware &amp; Smart City Collaboration</h1>
+      <p class="page-lead">
+        Built for university-scale dependability: a <strong>~৳${totalBom.toLocaleString()} modular ESP32 kit</strong> archives raw + calibrated rooftop telemetry across Dhaka's seasons—powering clean local soil today and open climate research for a smarter, lower-emission city tomorrow.
+      </p>
+
+      <!-- 1. Interactive Modular Hardware BOM & Component Inspector -->
+      <div class="split-pane mt-4">
+        <div class="surface-card">
+          <div class="flex-between">
+            <div>
+              <span class="eyebrow">Local Dhaka BOM • Single-Layer DIY PCB</span>
+              <h2 class="section-heading mt-1">Modular Hub Sensor Kit (~৳4,200)</h2>
+            </div>
+            <button type="button" class="btn btn-soft" style="min-height:38px;font-size:0.78rem;" onclick="window.AnkurApp.openGalleryDrawer('components')">🖼 Component Gallery (1–7)</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+            ${D.hardwareComponents.map(c => `
+              <button type="button" class="layer-item ${S.activeComponentId===c.id?'active':''}" onclick="window.AnkurApp.setActiveComponent(${c.id})">
+                <span class="tag tag-pine font-mono">#${c.id}</span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:800;font-size:0.86rem;color:var(--ink);">${c.name}</div>
+                  <div class="text-xs text-muted">${c.role}</div>
+                </div>
+                <span class="font-mono text-xs text-clay" style="font-weight:800;">~৳${c.costBdt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="text-xs text-muted mt-2">+ Weatherproof enclosure, connectors &amp; single-layer DIY PCB (~৳550) = <strong>~৳4,200 total</strong>.</div>
+        </div>
+
+        <div class="surface-card">
+          <div class="flex-between">
+            <span class="tag tag-gold font-mono">${comp.protocol}</span>
+            <span class="tag tag-pine font-mono">Local Dhaka Est: ~৳${comp.costBdt}</span>
+          </div>
+          <h2 class="section-heading mt-2">${comp.name}</h2>
+          <div class="text-xs text-clay" style="font-weight:700;">${comp.role}</div>
+
+          <div class="surface-card-soft mt-3" style="height:190px;padding:0;overflow:hidden;position:relative;">
+            <img id="datastack-comp-img" src="${compImgSrc}" alt="${comp.name}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            <span class="tag font-mono" style="position:absolute;bottom:8px;right:8px;background:rgba(36,56,42,0.88);color:#FFFDF7;">components/${comp.id}.jpg</span>
+          </div>
+
+          <p class="text-sm text-muted mt-3">${comp.desc}</p>
+          <div class="surface-card-soft mt-3" style="border-color:var(--pine);">
+            <div class="eyebrow">Engineering &amp; Honesty Guardrail</div>
+            <p class="text-xs mt-1" style="font-weight:600;">${comp.guardrail}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Research-Grade Data Retention & Live Telemetry Curve -->
+      <div class="grid-2 mt-4">
+        <div class="surface-card">
+          <div class="flex-between">
+            <div>
+              <span class="eyebrow">Longitudinal 45–60 Day Telemetry</span>
+              <h2 class="section-heading mt-1">Moisture, Core Temp &amp; Operator Alerts</h2>
+            </div>
+            <span class="tag tag-pine font-mono">CSV / Parquet Ready</span>
+          </div>
+          <div class="mt-3">${window.AnkurApp.Visuals.telemetryCurveSVG()}</div>
+          <p class="text-xs text-muted mt-2">
+            Every moisture reading, MQ-135 odor alert, and daily ESP32-CAM A/B chili pot photo (Bhamare et al., 2023) is archived with probe IDs, calibration dates, and feedstock recipes.
+          </p>
+        </div>
+
+        <div class="surface-card-dark">
+          <span class="eyebrow" style="color:var(--gold);">End-to-End Tech Stack (Phase A → Phase B)</span>
+          <h2 class="font-display mt-1" style="font-size:1.35rem;color:#FFFDF7;">Zero-Wrapper Modular Architecture</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+            <div style="background:rgba(255,255,255,0.08);padding:12px;border-radius:12px;">
+              <strong class="text-gold text-xs">1. Edge / Rooftop Layer (Dec 11–20 Build)</strong>
+              <div class="text-xs mt-1" style="color:rgba(247,241,225,0.85);">ESP32 + DS18B20 + Capacitive Moisture + BME280 + MQ-135 + HX711 + ESP32-CAM on a repairable single-layer DIY PCB.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:12px;border-radius:12px;">
+              <strong class="text-gold text-xs">2. Data Retention &amp; Deterministic Core (Post-Dec 11)</strong>
+              <div class="text-xs mt-1" style="color:rgba(247,241,225,0.85);">PostgreSQL + pgvector time-series tables archiving raw + calibrated readings, deterministic ৳ payout ledgers, and Unicode NFC Bangla search.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:12px;border-radius:12px;">
+              <strong class="text-gold text-xs">3. Practical AI &amp; Google PAIR Layer</strong>
+              <div class="text-xs mt-1" style="color:rgba(247,241,225,0.85);">Banglish-to-JSON intake, wood-toxicity vision check, A/B leaf-area CV tracking, 30-row golden_set.csv QA, and human-approved bKash cashouts.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);padding:12px;border-radius:12px;">
+              <strong class="text-gold text-xs">4. Open Research Export (Q2 2027+)</strong>
+              <div class="text-xs mt-1" style="color:rgba(247,241,225,0.85);">Anonymized CSV/Parquet seasonal snapshots (zero resident PII) ready for university climate, soil, and emission mitigation papers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Interactive Anonymized Research Dataset Preview + Simulated CSV Export -->
+      <div class="surface-card mt-4">
+        <div class="flex-between">
+          <div>
+            <span class="eyebrow">Open Data Pipeline • Zero Resident PII</span>
+            <h2 class="section-heading mt-1">Archived Time-Series Schema Preview</h2>
+          </div>
+          <div class="flex-wrap-gap">
+            <label class="btn btn-ghost" style="min-height:40px;font-size:0.78rem;user-select:none;">
+              <input type="checkbox" ${S.anonymizeExport ? "checked" : ""} onchange="window.AnkurApp.toggleAnonymizeExport(this.checked)" />
+              Strip Resident PII (Anonymized)
+            </label>
+            <button type="button" class="btn btn-primary" style="min-height:40px;font-size:0.78rem;" onclick="window.AnkurApp.downloadSampleCSV()">↓ Download Sample CSV</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.73rem;">
+            <thead>
+              <tr style="border-bottom:1.5px solid var(--border-strong);text-align:left;color:var(--muted);">
+                <th style="padding:7px;">timestamp</th>
+                <th style="padding:7px;">hub_id</th>
+                <th style="padding:7px;">batch_id</th>
+                <th style="padding:7px;">probe / cal_date</th>
+                <th style="padding:7px;">moisture (raw → %)</th>
+                <th style="padding:7px;">temp_c</th>
+                <th style="padding:7px;">mq135</th>
+                <th style="padding:7px;">leaf_px</th>
+                <th style="padding:7px;">resident_ref</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${D.telemetrySampleRows.map(r => `
+                <tr style="border-bottom:1px solid var(--border-subtle);">
+                  <td style="padding:7px;" class="font-mono">${r.ts}</td>
+                  <td style="padding:7px;font-weight:700;">${r.hub}</td>
+                  <td style="padding:7px;" class="font-mono">${r.batch}</td>
+                  <td style="padding:7px;" class="font-mono">${r.probe} (${r.cal})</td>
+                  <td style="padding:7px;font-weight:700;color:${r.mPct>62?'var(--danger)':'var(--pine)'};" class="font-mono">${r.mRaw} → ${r.mPct}%</td>
+                  <td style="padding:7px;" class="font-mono">${r.tempC}°C</td>
+                  <td style="padding:7px;" class="font-mono">${r.mqRatio}</td>
+                  <td style="padding:7px;" class="font-mono">${r.leafPx}</td>
+                  <td style="padding:7px;color:${S.anonymizeExport?'var(--pine)':'var(--danger)'};font-weight:700;">${S.anonymizeExport ? "[REDACTED — ZERO PII]" : r.flatPii}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. Collaborative Intentions: Smarter, Efficient Dhaka & Lessened Greenhouse Emissions -->
+      <div class="surface-card mt-4">
+        <span class="eyebrow">Collaborative Vision • Smarter City &amp; Emission Mitigation</span>
+        <h2 class="section-heading mt-1">Our Collaborative Intentions for a Cleaner, Lower-Emission Dhaka</h2>
+        <p class="text-sm text-muted mt-1">
+          Diverting wet organic waste from anaerobic open Secondary Transfer Stations (STSs) and landfills directly curbs uncontrolled methane (CH₄) and toxic leachate—while turning neighborhood rooftops into living urban cooling &amp; research nodes.
+        </p>
+
+        <div class="grid-3 mt-3">
+          <div class="surface-card-soft" style="border-color:var(--pine);">
+            <span class="tag tag-pine">1. University &amp; Lab Co-Research</span>
+            <h3 class="font-display mt-2" style="font-size:1.05rem;">BRACU, BIGD &amp; Local Researchers</h3>
+            <p class="text-xs text-muted mt-1">Share anonymized seasonal Dhaka rooftop datasets (moisture, thermal curing, A/B plant growth) so researchers can validate urban composting kinetics, soil NPK/heavy-metal safety, and Phase 3 Tier-2 SCD40 CO₂ flux.</p>
+          </div>
+          <div class="surface-card-soft" style="border-color:var(--clay);">
+            <span class="tag tag-gold">2. Resident &amp; Committee Co-Ownership</span>
+            <h3 class="font-display mt-2" style="font-size:1.05rem;">Zero-Friction Neighborhood Hubs</h3>
+            <p class="text-xs text-muted mt-1">Partner directly with Dhaka flat committees via zero-seepage leased corners, visible digital weighing, and batch QR labels—transforming waste bills into hyperlocal bio-soil and cooler green rooftops.</p>
+          </div>
+          <div class="surface-card-soft" style="border-color:var(--sage);">
+            <span class="tag tag-clay">3. Smarter City &amp; Lower Emissions</span>
+            <h3 class="font-display mt-2" style="font-size:1.05rem;">Decentralized Ward Efficiency (Phase 3)</h3>
+            <p class="text-xs text-muted mt-1">Cut wet waste haulage trips, eliminate single-use polythene, and prevent anaerobic STS rotting—creating an open-source (MIT) blueprint that future municipal wards and civic climate teams can replicate affordably.</p>
+          </div>
+        </div>
+
+        <!-- Grounded Phased Rollout Table -->
+        <div class="mt-4">
+          <h3 class="font-display" style="font-size:1.05rem;color:var(--pine);margin-bottom:10px;">Grounded Small-Scale Implementation Roadmap</h3>
+          <div class="grid-3">
+            ${D.rolloutPhases.map(p => `
+              <div class="surface-card-soft">
+                <span class="tag tag-pine font-mono">${p.window}</span>
+                <div style="font-weight:800;font-size:0.9rem;margin-top:8px;">${p.phase}</div>
+                <p class="text-xs text-muted mt-1">${p.deliverable}</p>
+                <div class="text-xs text-clay mt-2" style="font-weight:700;">${p.discipline}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      ${this.pager("datastack")}
+    `;
+  },
+
   /** PAGE 9: SLIDES 04 & 05 — 1-HUB UNIT ECONOMICS & SDG SCALE SIMULATOR */
   economics() {
     const h = window.AnkurApp.STATE.economicsHubs;
@@ -956,10 +1153,10 @@ window.AnkurApp.Pages = {
   research() {
     const chIdx = window.AnkurApp.STATE.pitchChapter;
     const chapters = [
-      { time: "0:00–0:30", title: "Introduction & Dhaka Problem", desc: "Dhaka generates 6,460 T/day MSW (82% wet organic) while apartment gardens lag at 34% vs. 60% due to seepage & odor bans." },
-      { time: "0:30–2:25", title: "Customer-Only Workflow & PAIR AI", desc: "Hybrid jute bosta, 1:3:10 citrus bio-enzyme, carbon browns, Matir Khamba rooftops, deterministic payouts + Banglish/Vision PAIR controls." },
-      { time: "2:25–2:45", title: "UN SDG 12.5 & 11.6 Impact", desc: "12+ tonnes organics diverted, 960 citrus spray bottles, 3.8 tonnes odor-free soil returned, and 0 polythene bags per hub/year." },
-      { time: "2:45–3:00", title: "Dhaka Rollout & Scalability", desc: "Pilot 1st leased rooftop corner serving 50–100 Dhaka flats in Q1 2027 before replicating across 10 residential wards." }
+      { time: "0:00–0:08", title: "Clip 1: Dhaka Waste & Rooftop Gap", desc: "6,464 T/day waste (2020 World Bank baseline), ~82% wet organic kitchen scraps, and 34% apartment vs. 60% house gardening (Islam et al., 2019)." },
+      { time: "0:08–0:16", title: "Clip 2: Clean Rooftop Loop", desc: "Raised terracotta Khamba pots + drip trays stop seepage, while 1:3:10 citrus bio-enzyme and cardboard/sawdust lock 55% aerobic moisture." },
+      { time: "0:16–0:24", title: "Clip 3: ~৳4,200 Modular ESP32 Kit", desc: "ESP32 core, DS18B20 temp, capacitive moisture, BME280 weather, MQ-135 odor watchdog, HX711 scale, and ESP32-CAM built with local Dhaka parts." },
+      { time: "0:24–0:40", title: "Clips 4–5: Research Data Retention & Pilot", desc: "Raw + calibrated 45–60 day telemetry & daylight A/B vision archive (zero PII, CSV/Parquet ready) + 100-flat hub paying back in <4 months." }
     ];
     const ch = chapters[chIdx];
 

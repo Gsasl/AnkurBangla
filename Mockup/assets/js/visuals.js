@@ -22,7 +22,7 @@ window.AnkurApp.Visuals = {
           onclick="window.AnkurApp.setWasteSlice('dry')" />
         <text x="105" y="99" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="26" font-weight="800" fill="${wetActive ? '#2F4F38' : '#87603E'}">${wetActive ? '82%' : '18%'}</text>
         <text x="105" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5E5041">${wetActive ? 'Wet Organic' : 'Dry Recyclables'}</text>
-        <text x="105" y="136" text-anchor="middle" font-size="9.5" fill="#87603E">of 6,460 T/day</text>
+        <text x="105" y="136" text-anchor="middle" font-size="9.5" fill="#87603E">of 6,464 T/day</text>
       </svg>
     `;
   },
@@ -182,4 +182,51 @@ window.AnkurApp.Visuals = {
     }
     return `<svg viewBox="0 0 120 76" style="width:100%;height:76px;border-radius:12px;background:#EFE7D4;"><rect x="34" y="18" width="52" height="46" rx="10" fill="#54422E"/><rect x="40" y="24" width="40" height="34" rx="6" fill="#2F4F38"/><circle cx="60" cy="41" r="10" fill="#86B06E"/><path d="M60 47V35" stroke="#FFFDF7" stroke-width="2.5"/></svg>`;
   }
+,
+
+  /** Data Stack: 45-Day Moisture Band (50-60%) & Thermophilic Temperature Curve SVG */
+  telemetryCurveSVG() {
+    return `
+      <svg viewBox="0 0 460 190" style="width:100%;height:auto;display:block;">
+        <!-- Optimal 50-60% Moisture Band -->
+        <rect x="44" y="64" width="396" height="34" fill="rgba(134,176,110,0.22)"/>
+        <text x="436" y="77" text-anchor="end" font-size="9" font-weight="800" fill="#2F4F38">Target Aerobic Band (50–60%)</text>
+
+        <!-- Axes -->
+        <line x1="44" y1="24" x2="44" y2="152" stroke="rgba(84,66,46,0.3)" stroke-width="1.5"/>
+        <line x1="44" y1="152" x2="440" y2="152" stroke="rgba(84,66,46,0.3)" stroke-width="1.5"/>
+
+        <!-- Y Labels -->
+        <text x="38" y="34" text-anchor="end" font-size="9" fill="#5E5041">75%</text>
+        <text x="38" y="84" text-anchor="end" font-size="9" font-weight="700" fill="#2F4F38">55%</text>
+        <text x="38" y="148" text-anchor="end" font-size="9" fill="#5E5041">30%</text>
+
+        <!-- Moisture Curve (spike on Day 18 -> sawdust alert -> returns to 55%) -->
+        <polyline fill="none" stroke="#2F4F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+          points="56,84 120,76 184,46 216,80 284,82 356,86 426,90"/>
+
+        <!-- Core Temp Curve (Thermophilic peak ~50C then cures to 29C) -->
+        <polyline fill="none" stroke="#87603E" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"
+          points="56,120 120,88 184,60 216,66 284,84 356,114 426,134"/>
+
+        <!-- Alert Callout Dot on Day 18 -->
+        <circle cx="184" cy="46" r="5.5" fill="#B42318" stroke="#FFFDF7" stroke-width="2"/>
+        <rect x="192" y="24" width="146" height="22" rx="6" fill="#FEF3F2" stroke="rgba(180,35,24,0.3)"/>
+        <text x="265" y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#B42318">Alert: 66.4% → Sawdust Added</text>
+
+        <!-- X Labels -->
+        <text x="56" y="168" text-anchor="middle" font-size="9.5" fill="#5E5041">Day 1</text>
+        <text x="184" y="168" text-anchor="middle" font-size="9.5" fill="#5E5041">Day 18</text>
+        <text x="284" y="168" text-anchor="middle" font-size="9.5" fill="#5E5041">Day 30</text>
+        <text x="426" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2F4F38">Day 45 (Cured)</text>
+
+        <!-- Legend -->
+        <line x1="54" y1="184" x2="72" y2="184" stroke="#2F4F38" stroke-width="3"/>
+        <text x="78" y="187" font-size="9.5" font-weight="700" fill="#261E16">Moisture (%)</text>
+        <line x1="168" y1="184" x2="186" y2="184" stroke="#87603E" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <text x="192" y="187" font-size="9.5" font-weight="700" fill="#87603E">Core Temp (°C)</text>
+      </svg>
+    `;
+  }
+
 };

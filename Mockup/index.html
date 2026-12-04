@@ -50,7 +50,7 @@
       <!-- Sidebar Footer: Dedicated Photo Gallery & Live Wallet -->
       <div class="sidebar-footer">
         <button type="button" class="btn btn-soft" style="width:100%;min-height:42px;font-size:0.8rem;" onclick="window.AnkurApp.openGalleryDrawer()">
-          🖼 Dedicated Photo Gallery (1–6)
+          🖼 Media &amp; Component Gallery
         </button>
         <button type="button" class="sidebar-wallet-card" onclick="window.AnkurApp.Router.go('home')">
           <div class="sidebar-wallet-top">
@@ -94,17 +94,23 @@
     <div class="drawer-sheet">
       <div class="flex-between" style="padding:18px 20px;background:var(--pine);color:var(--cream);">
         <div>
-          <h2 class="font-display" style="font-size:1.25rem;color:var(--cream);">Dhaka Nursery &amp; Hub Gallery</h2>
-          <div class="text-xs" style="color:rgba(247,241,225,0.8);">Folder: nurseries/1.jpg … 6.jpg</div>
+          <h2 class="font-display" style="font-size:1.25rem;color:var(--cream);">AnkurBangla Media Gallery</h2>
+          <div id="gal-folder-subtitle" class="text-xs" style="color:rgba(247,241,225,0.8);">Folder: nurseries/1.jpg … 6.jpg</div>
         </div>
         <button type="button" class="icon-btn" style="background:rgba(255,255,255,0.16);color:#FFFDF7;border:none;" onclick="window.AnkurApp.closeGalleryDrawer()">✕</button>
       </div>
 
-      <div style="padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:16px;">
+      <div style="padding:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;">
+        <!-- Gallery Tabs: Dhaka Hubs vs Hardware Components -->
+        <div class="grid-2" style="gap:8px;">
+          <button id="gal-tab-hubs" type="button" class="btn btn-primary" style="min-height:40px;font-size:0.78rem;" onclick="window.AnkurApp.setGalleryTab('hubs')">🌿 Hubs &amp; Nurseries (6)</button>
+          <button id="gal-tab-components" type="button" class="btn btn-ghost" style="min-height:40px;font-size:0.78rem;" onclick="window.AnkurApp.setGalleryTab('components')">🔌 Hardware Kit (7)</button>
+        </div>
+
         <div class="surface-card-soft" style="background:rgba(236,200,116,0.25);border-color:rgba(135,96,62,0.3);">
-          <div class="text-xs" style="font-weight:800;">Preview Your Local Photos (1.jpg–6.jpg)</div>
-          <p class="text-xs text-muted mt-1">Select your local nursery photos to preview them immediately on both this gallery and the Hero 2D Tree branches.</p>
-          <button type="button" class="btn btn-clay mt-2" style="width:100%;" onclick="document.getElementById('global-photo-input').click()">↑ Select Local Photos (1–6)</button>
+          <div class="text-xs" style="font-weight:800;">Preview Local Photos Before Pushing</div>
+          <p id="gal-upload-helper" class="text-xs text-muted mt-1">Select local photos (1.jpg–6.jpg) to preview them in this gallery and on the Hero 2D Tree branches.</p>
+          <button type="button" class="btn btn-clay mt-2" style="width:100%;" onclick="document.getElementById('global-photo-input').click()">↑ Select Local Photos</button>
           <input id="global-photo-input" type="file" multiple accept="image/*" class="hidden" />
         </div>
 

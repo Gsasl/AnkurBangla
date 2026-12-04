@@ -2,19 +2,21 @@ window.AnkurApp = window.AnkurApp || {};
 
 window.AnkurApp.DATA = {
   imageFolder: "nurseries",
+  componentFolder: "components",
   growthDurationMs: 2800,
 
   pages: [
-    { id: "home",      group: "Workspace",        label: "Home & Tree Hub",         badge: "Hero",     title: "AnkurBangla Circular Workspace" },
-    { id: "intake",    group: "Workspace",        label: "Rates & Quick-Intake",    badge: "৳14/kg",   title: "Bilingual Rates & Banglish Intake" },
-    { id: "track",     group: "Workspace",        label: "Track Pickup",            badge: "Live ID",  title: "Track Your Doorstep Pickup" },
-    { id: "scanner",   group: "Workspace",        label: "AI & Safety Scanner",     badge: "Slide 03", title: "Non-Wrapper AI & Safety Scanner" },
-    { id: "shop",      group: "Workspace",        label: "Loyalty Shop",            badge: "NFC",      title: "Neighborhood Loyalty Shop" },
-    { id: "rooftop",   group: "Workspace",        label: "Rooftop Host Portal",     badge: "0% Seep",  title: "Lease a Rooftop Corner Portal" },
-    { id: "problem",   group: "Pitch Deep-Dives", label: "01. Problem & Dhaka Gap", badge: "Slide 01", title: "Dhaka's Waste & Rooftop Gap" },
-    { id: "loop",      group: "Pitch Deep-Dives", label: "02. Closed-Loop Science", badge: "Slide 02", title: "Zero-Supplier Closed-Loop Science" },
-    { id: "economics", group: "Pitch Deep-Dives", label: "04–05. Economics & SDG",  badge: "Slide 04", title: "1-Hub Unit Economics & SDG Impact" },
-    { id: "research",  group: "Pitch Deep-Dives", label: "07. Research & Pitch",    badge: "APA 7",    title: "Field Evidence, Video & APA 7" }
+    { id: "home",      group: "Workspace",        label: "Home & Tree Hub",         badge: "Hero",      title: "AnkurBangla Circular Workspace" },
+    { id: "intake",    group: "Workspace",        label: "Rates & Quick-Intake",    badge: "৳14/kg",    title: "Bilingual Rates & Banglish Intake" },
+    { id: "track",     group: "Workspace",        label: "Track Pickup",            badge: "Live ID",   title: "Track Your Doorstep Pickup" },
+    { id: "scanner",   group: "Workspace",        label: "AI & Safety Scanner",     badge: "Slide 03",  title: "Non-Wrapper AI & Safety Scanner" },
+    { id: "shop",      group: "Workspace",        label: "Loyalty Shop",            badge: "NFC",       title: "Neighborhood Loyalty Shop" },
+    { id: "rooftop",   group: "Workspace",        label: "Rooftop Host Portal",     badge: "0% Seep",   title: "Lease a Rooftop Corner Portal" },
+    { id: "problem",   group: "Pitch Deep-Dives", label: "01. Problem & Dhaka Gap", badge: "Slide 01",  title: "Dhaka's Waste & Rooftop Gap" },
+    { id: "loop",      group: "Pitch Deep-Dives", label: "02. Closed-Loop Science", badge: "Slide 02",  title: "Zero-Supplier Closed-Loop Science" },
+    { id: "datastack", group: "Pitch Deep-Dives", label: "Data, Tech & Smart City", badge: "৳4.2k Kit", title: "Data Retention, Tech Stack & Smart Dhaka" },
+    { id: "economics", group: "Pitch Deep-Dives", label: "04–05. Economics & SDG",  badge: "Slide 04",  title: "1-Hub Unit Economics & SDG Impact" },
+    { id: "research",  group: "Pitch Deep-Dives", label: "07. Research & Pitch",    badge: "APA 7",     title: "Field Evidence, Video & APA 7" }
   ],
 
   clusters: [
@@ -24,6 +26,101 @@ window.AnkurApp.DATA = {
     { id: 4, name: "Shantinagar Terrace",     zone: "Shantinagar", code: "DHK-01", flats: 40, desc: "Zero-seepage multi-family apartment rooftop with elevated steel frames & cardboard soak beds.",      stock: "52 kg Odor-Free Ready" },
     { id: 5, name: "Khilgaon Green Pocket",   zone: "Khilgaon",    code: "DHK-04", flats: 30, desc: "Community balcony & school eco-club starter sapling and hybrid jute bosta exchange point.",          stock: "30 Starter Kits" },
     { id: 6, name: "Rampura Circular Stall",  zone: "Rampura",     code: "DHK-03", flats: 35, desc: "Local residential corner hub offering odor-free bio-soil refills & weekly organic drop-offs.",       stock: "40 kg Odor-Free Ready" }
+  ],
+
+  hardwareComponents: [
+    {
+      id: 1,
+      name: "ESP32 DevKit Wi-Fi Core",
+      role: "Telemetry Controller & Single-Layer DIY PCB",
+      costBdt: 650,
+      protocol: "Wi-Fi / JSON / Deep-Sleep",
+      desc: "Reads all rooftop sensors on a 15-minute duty cycle, buffers readings offline if Wi-Fi drops, and mounts on a repairable single-layer PCB etched locally in Dhaka.",
+      guardrail: "Modular pin headers so any damaged sensor swaps out in under 2 minutes without resoldering."
+    },
+    {
+      id: 2,
+      name: "DS18B20 Waterproof Temp Probe",
+      role: "Compost Core & Citrus Drum Thermal Tracking",
+      costBdt: 250,
+      protocol: "1-Wire Stainless Probe",
+      desc: "Tracks internal Khamba thermophilic curing temperature (45–60 day cycle) and 1:3:10 citrus drum fermentation stability.",
+      guardrail: "Logs both raw ADC and calibrated °C with probe_id & calibration_date for university research."
+    },
+    {
+      id: 3,
+      name: "Capacitive Soil Moisture Probes (×2)",
+      role: "50–60% Aerobic Moisture Band Monitor",
+      costBdt: 450,
+      protocol: "Analog ADC (Corrosion-Resistant)",
+      desc: "Two coated capacitive probes per stack monitor moisture inside the optimal 50–60% aerobic window—flagging the operator if moisture exceeds 65%.",
+      guardrail: "Capacitive (not resistive) to prevent copper electrolysis inside damp compost; sealed top edges."
+    },
+    {
+      id: 4,
+      name: "BME280 Rooftop Microclimate Sensor",
+      role: "Ambient Temp, Humidity & Barometric Pressure",
+      costBdt: 450,
+      protocol: "I2C Weatherproof Louvered Box",
+      desc: "Captures ambient Dhaka rooftop microclimate alongside compost core readings so researchers can separate seasonal monsoon/summer effects from batch biology.",
+      guardrail: "Housed inside a shaded, ventilated enclosure to prevent direct rooftop sun bias."
+    },
+    {
+      id: 5,
+      name: "MQ-135 Odor & Ammonia Watchdog",
+      role: "Early-Warning Anaerobic Odor Detector",
+      costBdt: 300,
+      protocol: "Analog Ratio (Rs/R0 Baseline)",
+      desc: "Continuously watches for rising ammonia or volatile odor spikes inside the shaded compost corner so operators add carbon browns before neighbors ever smell anything.",
+      guardrail: "Honest Scope: Framed strictly as an odor/ammonia early-warning watchdog—never as a lab-grade methane counter. Phase 3 adds SCD40 CO2 + lab testing."
+    },
+    {
+      id: 6,
+      name: "HX711 + 20 kg Load Cell Scale",
+      role: "Digital Intake Weighing & Credit Verification",
+      costBdt: 600,
+      protocol: "24-Bit ADC Digital Scale",
+      desc: "Weighs incoming household kitchen organics (৳4/kg), fresh citrus peels (৳14/kg), and carbon browns (৳3/kg) transparently on a visible readout.",
+      guardrail: "Deterministic weight × rate arithmetic runs in code; bKash cashouts ≥৳200 require human operator approval."
+    },
+    {
+      id: 7,
+      name: "ESP32-CAM Daylight Vision Sentinel",
+      role: "Daily A/B Pot Growth Archive (Bhamare et al., 2023)",
+      costBdt: 950,
+      protocol: "Scheduled Daylight Snapshot + Enclosure/Power (~৳550)",
+      desc: "Mounted on a fixed bracket facing two side-by-side chili test pots against a neutral backing board, capturing daily daylight images to track leaf area & height (Healthy vs. Undergrowth).",
+      guardrail: "Google PAIR: Low-light or blurry photos trigger a polite daylight-retake prompt instead of a silent bad prediction."
+    }
+  ],
+
+  telemetrySampleRows: [
+    { ts: "2027-01-12T08:00Z", hub: "DHK-01", batch: "B-2027-01", probe: "P-CAP-02", cal: "2027-01-01", recipe: "60% Veg / 30% Card / 10% CitrusRes", mRaw: 1842, mPct: 54.2, tempC: 41.8, mqRatio: 1.04, leafPx: 1420, flatPii: "Flat 4B, 01711-XXXXXX" },
+    { ts: "2027-01-18T08:00Z", hub: "DHK-01", batch: "B-2027-01", probe: "P-CAP-02", cal: "2027-01-01", recipe: "60% Veg / 30% Card / 10% CitrusRes", mRaw: 1710, mPct: 58.6, tempC: 48.5, mqRatio: 1.12, leafPx: 2180, flatPii: "Flat 3A, 01819-XXXXXX" },
+    { ts: "2027-01-24T08:00Z", hub: "DHK-01", batch: "B-2027-01", probe: "P-CAP-02", cal: "2027-01-01", recipe: "60% Veg / 30% Card / 10% CitrusRes", mRaw: 1580, mPct: 66.4, tempC: 44.1, mqRatio: 1.48, leafPx: 2890, flatPii: "Flat 5C, 01912-XXXXXX" },
+    { ts: "2027-01-25T08:00Z", hub: "DHK-01", batch: "B-2027-01", probe: "P-CAP-02", cal: "2027-01-01", recipe: "+1.5kg Sawdust Added (Alert Action)", mRaw: 1815, mPct: 55.8, tempC: 46.2, mqRatio: 1.06, leafPx: 3040, flatPii: "Flat 2B, 01715-XXXXXX" },
+    { ts: "2027-02-15T08:00Z", hub: "DHK-01", batch: "B-2027-01", probe: "P-CAP-02", cal: "2027-02-01", recipe: "Cured Odor-Free Bio-Soil (Day 45)",    mRaw: 1890, mPct: 52.1, tempC: 29.4, mqRatio: 1.01, leafPx: 4620, flatPii: "Batch QR #AB-01-45" }
+  ],
+
+  rolloutPhases: [
+    {
+      phase: "Phase 1: Bench & Roof MVP",
+      window: "Dec 11–20, 2026",
+      deliverable: "1 working ESP32 core pod + ESP32-CAM + live Render telemetry & A/B vision demo on 2 test pots",
+      discipline: "~৳4,200 hardware BOM only; single-layer DIY PCB; commits across ≥8 of 10 days"
+    },
+    {
+      phase: "Phase 2: Single-Building Pilot",
+      window: "Q1 2027 (60 Days)",
+      deliverable: "1 Dhaka apartment rooftop (~100 flats), 1 full 45–60 day Khamba batch, batch QR labels, local soil sales (৳30–55/kg)",
+      discipline: "Within ৳35k–45k hub CapEx (~3.5–4 mo payback); zero unverified claims"
+    },
+    {
+      phase: "Phase 3: University Co-Research",
+      window: "Q2 2027+",
+      deliverable: "Export anonymized CSV/Parquet seasonal datasets; add Tier-2 SCD40 (CO2) & partner-lab soil NPK/heavy-metal validation",
+      discipline: "Funded via university/climate research grants rather than commercial hub margins"
+    }
   ],
 
   zones: [

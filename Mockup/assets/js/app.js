@@ -333,10 +333,91 @@ window.AnkurApp = window.AnkurApp || {};
     App.showToast("APA 7 citation copied!");
   };
 
-  /* Side Photo Gallery & Lightbox */
+  /* Data, Tech Stack & Smart City Page Handlers */
+  App.setActiveComponent = function (id) {
+    App.STATE.activeComponentId = id;
+    App.Router.renderCurrent(false);
+    App.resolveComponentImage(id, url => {
+      const im = document.getElementById("datastack-comp-img");
+      if (im) im.src = url;
+    }, () => {});
+  };
+
+  App.toggleAnonymizeExport = function (checked) {
+    App.STATE.anonymizeExport = checked;
+    App.Router.renderCurrent(false);
+  };
+
+  App.downloadSampleCSV = function () {
+    const anon = App.STATE.anonymizeExport;
+    const headers = ["timestamp","hub_id","batch_id","probe_id","calibration_date","feedstock_recipe","moisture_raw","moisture_pct","pot_temp_c","mq135_ratio","leaf_area_px","resident_ref"];
+    const rows = App.DATA.telemetrySampleRows.map(r => [
+      r.ts, r.hub, r.batch, r.probe, r.cal, `"${r.recipe}"`, r.mRaw, r.mPct, r.tempC, r.mqRatio, r.leafPx,
+      anon ? '"REDACTED_ZERO_PII"' : `"${r.flatPii}"`
+    ].join(","));
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = anon ? "ankurbangla_anonymized_telemetry_sample.csv" : "ankurbangla_internal_telemetry_sample.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    App.showToast(anon ? "Downloaded anonymized CSV (Zero PII)!" : "Downloaded sample telemetry CSV!");
+  };
+
+  /* Tabbed Side Photo Gallery (Dhaka Hubs 1-6 + Hardware Components 1-7) & Lightbox */
+  App.setGalleryTab = function (tab) {
+    App.STATE.galleryTab = tab;
+    const hubsBtn = document.getElementById("gal-tab-hubs");
+    const compBtn = document.getElementById("gal-tab-components");
+    const helperTxt = document.getElementById("gal-upload-helper");
+    const folderSub = document.getElementById("gal-folder-subtitle");
+    if (hubsBtn && compBtn) {
+      hubsBtn.className = tab === "hubs" ? "btn btn-primary" : "btn btn-ghost";
+      compBtn.className = tab === "components" ? "btn btn-primary" : "btn btn-ghost";
+      hubsBtn.style.minHeight = "40px"; hubsBtn.style.fontSize = "0.78rem";
+      compBtn.style.minHeight = "40px"; compBtn.style.fontSize = "0.78rem";
+    }
+    if (helperTxt) {
+      helperTxt.textContent = tab === "hubs"
+        ? "Select local photos (1.jpg–6.jpg) to preview them in this gallery and on the Hero 2D Tree branches."
+        : "Select local hardware photos (1.jpg–7.jpg) to preview them in this Component Gallery and on the Data & Tech Stack page.";
+    }
+    if (folderSub) {
+      folderSub.textContent = tab === "hubs" ? "Folder: nurseries/1.jpg … 6.jpg" : "Folder: components/1.jpg … 7.jpg";
+    }
+    App.renderSideGallery();
+  };
+
   App.renderSideGallery = function () {
     const grid = document.getElementById("side-gallery-grid");
     if (!grid) return;
+    if (App.STATE.galleryTab === "components") {
+      grid.innerHTML = App.DATA.hardwareComponents.map(c => `
+        <button type="button" class="surface-card-soft" style="padding:0;overflow:hidden;cursor:pointer;text-align:left;" onclick="window.AnkurApp.openComponentLightbox(${c.id})">
+          <div style="height:105px;background:var(--cream);position:relative;overflow:hidden;">
+            <img id="gal-comp-img-${c.id}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+            <span class="tag tag-gold font-mono" style="position:absolute;top:6px;left:6px;background:var(--bark);color:#FFFDF7;">#${c.id} • ~৳${c.costBdt}</span>
+          </div>
+          <div style="padding:8px 10px;">
+            <div class="text-xs text-pine" style="font-weight:800;">${c.name}</div>
+            <div class="text-xs text-muted" style="font-size:0.68rem;">${c.role}</div>
+          </div>
+        </button>
+      `).join("");
+
+      App.DATA.hardwareComponents.forEach(c => {
+        App.resolveComponentImage(c.id, url => {
+          const im = document.getElementById(`gal-comp-img-${c.id}`);
+          if (im) im.src = url;
+        }, () => {});
+      });
+      return;
+    }
+
     grid.innerHTML = App.DATA.clusters.map(c => `
       <button type="button" class="surface-card-soft" style="padding:0;overflow:hidden;cursor:pointer;text-align:left;" onclick="window.AnkurApp.openLightboxById(${c.id})">
         <div style="height:105px;background:var(--cream);position:relative;overflow:hidden;">
@@ -358,7 +439,21 @@ window.AnkurApp = window.AnkurApp || {};
     });
   };
 
-  App.openGalleryDrawer = function () {
+  App.openComponentLightbox = function (id) {
+    const c = App.DATA.hardwareComponents.find(x => x.id === id);
+    if (!c) return;
+    document.getElementById("lightbox-zone").textContent = `${c.protocol} • ~৳${c.costBdt}`;
+    document.getElementById("lightbox-title").textContent = c.name;
+    document.getElementById("lightbox-desc").textContent = `${c.desc} Guardrail: ${c.guardrail}`;
+    document.getElementById("lightbox-stock").textContent = c.role;
+    document.getElementById("lightbox-path").textContent = `components/${c.id}.jpg`;
+    const im = document.getElementById("lightbox-img");
+    im.src = App.STATE.resolvedComponentSrc[c.id] || `./components/${c.id}.svg`;
+    document.getElementById("photo-lightbox").classList.add("open");
+  };
+
+  App.openGalleryDrawer = function (tab) {
+    if (tab === "hubs" || tab === "components") App.setGalleryTab(tab);
     document.getElementById("gallery-drawer").classList.add("open");
   };
   App.closeGalleryDrawer = function () {
@@ -401,17 +496,21 @@ window.AnkurApp = window.AnkurApp || {};
       photoInput.addEventListener("change", e => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
+        const isComp = App.STATE.galleryTab === "components";
+        const maxSlots = isComp ? 7 : 6;
         let slot = 1;
         files.forEach(file => {
           const m = file.name.match(/^(\d+)/);
           let id = m ? parseInt(m[1], 10) : slot++;
-          if (id < 1 || id > 6) id = ((slot++ - 1) % 6) + 1;
-          if (App.STATE.localPhotoMap[id]) URL.revokeObjectURL(App.STATE.localPhotoMap[id]);
-          App.STATE.localPhotoMap[id] = URL.createObjectURL(file);
+          if (id < 1 || id > maxSlots) id = ((slot++ - 1) % maxSlots) + 1;
+          const mapObj = isComp ? App.STATE.localComponentPhotoMap : App.STATE.localPhotoMap;
+          if (mapObj[id]) URL.revokeObjectURL(mapObj[id]);
+          mapObj[id] = URL.createObjectURL(file);
         });
         App.renderSideGallery();
-        if (App.STATE.currentPage === "home") App.Tree.replay();
-        App.showToast(`Loaded ${files.length} local photo(s) into Gallery & Dhaka Tree!`);
+        if (!isComp && App.STATE.currentPage === "home") App.Tree.replay();
+        if (isComp && App.STATE.currentPage === "datastack") App.Router.renderCurrent(false);
+        App.showToast(`Loaded ${files.length} local photo(s) into ${isComp ? "Hardware Component Gallery" : "Hub Gallery & Dhaka Tree"}!`);
         photoInput.value = "";
       });
     }
